@@ -17,9 +17,8 @@ use app::prelude::*;
 use wayland::prelude::*;
 
 /// The screen went on (`true`) or off, as the compositor reported.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Signal)]
 pub struct ScreenPowered(pub bool);
-impl Signal for ScreenPowered {}
 
 /// The screen's power: what the compositor last reported, and whether the
 /// other was asked for since.
