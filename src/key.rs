@@ -151,7 +151,7 @@ fn pressed(app: &mut App, timestamp: u32) {
         return;
     }
     let waking = wakes(&mut app.resource_mut::<Phase>(), timestamp);
-    let decided = policy::press(app.resource::<Settings>(), &policy::state(app), waking);
+    let decided = policy::press(&app.resource::<Settings>(), &policy::state(app), waking);
     match decided {
         Press::TurnOn => {
             screen::turn_on(app);
@@ -171,7 +171,7 @@ fn released(app: &mut App) {
         return;
     };
     app.resource_mut::<Ring>().abandon(hold);
-    let decided = policy::key(app.resource::<Settings>(), &policy::state(app));
+    let decided = policy::key(&app.resource::<Settings>(), &policy::state(app));
     rest(app, decided);
 }
 

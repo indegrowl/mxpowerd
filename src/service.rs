@@ -135,7 +135,7 @@ fn on_keep_awake(app: &mut App, _: &OnChanged<KeepAwake>) {
     let export = app.resource::<Service>().export;
     let (user, holders) = {
         let keep_awake = app.resource::<KeepAwake>();
-        (keep_awake.user, holders(keep_awake))
+        (keep_awake.user, holders(&keep_awake))
     };
     let mut dbus = app.resource_mut::<DBus>();
     let mut bus = dbus.session();

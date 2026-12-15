@@ -89,11 +89,8 @@ impl Module for ScreenModule {
 /// reported on one.
 fn every_output_off(app: &App) -> bool {
     let power = app.resource::<OutputPower>();
-    let mut reported = app
-        .resource::<Outputs>()
-        .iter()
-        .filter_map(|o| power.is_on(o))
-        .peekable();
+    let outputs = app.resource::<Outputs>();
+    let mut reported = outputs.iter().filter_map(|o| power.is_on(o)).peekable();
     reported.peek().is_some() && reported.all(|on| !on)
 }
 
