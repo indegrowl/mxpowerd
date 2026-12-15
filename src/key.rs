@@ -45,7 +45,7 @@ const POWER_KEY: Inhibitor = Inhibitor {
 };
 
 /// Where the system is in sleeping, to tell the press that wakes it.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Resource)]
 enum Phase {
     #[default]
     Awake,
@@ -54,10 +54,9 @@ enum Phase {
     /// Back since this ms of `CLOCK_MONOTONIC`, until a press from after it.
     Back(u32),
 }
-impl Resource for Phase {}
 
 /// The key, from a press to its release.
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Default, PartialEq, Eq, Resource)]
 enum PowerKey {
     #[default]
     Up,
@@ -68,14 +67,13 @@ enum PowerKey {
     /// asking for the power menu: its release does nothing.
     Spent,
 }
-impl Resource for PowerKey {}
 
+#[derive(Resource)]
 struct Grab {
     accelerators: MxAcceleratorsV1,
     /// The key's action id, once granted.
     action: Option<u32>,
 }
-impl Resource for Grab {}
 
 /// Install after `ScreenModule`, logind's `SessionModule` and
 /// `PolicyModule`, with [`Settings`] inserted.

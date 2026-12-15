@@ -38,6 +38,7 @@ use crate::settings::Settings;
 /// The timeout and the dim time, as notified.
 type Times = (Option<Duration>, Option<Duration>);
 
+#[derive(Resource)]
 struct Idle {
     notifier: Option<ExtIdleNotifierV1>,
     seat: WlSeat,
@@ -56,7 +57,6 @@ struct Idle {
     /// Idle ran its course, until the next activity.
     ended: bool,
 }
-impl Resource for Idle {}
 
 /// Install after `ScreenModule` and the modules
 /// [`policy::state`] reads from, before `PolicyModule`, with `WlSeat` bound

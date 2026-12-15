@@ -30,12 +30,12 @@ pub const INTERFACE: &str = "org.mechanix.Power";
 
 const INVALID_ARGS: &str = "org.freedesktop.DBus.Error.InvalidArgs";
 
+#[derive(Resource)]
 struct Service {
     export: ExportId,
     /// Asking for the name.
     request: CallId,
 }
-impl Resource for Service {}
 
 /// Install after `DBusModule::new().session()` and `InhibitModule`.
 pub struct ServiceModule;

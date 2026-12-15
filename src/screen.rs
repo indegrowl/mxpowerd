@@ -60,10 +60,10 @@ impl Power {
     }
 }
 
+#[derive(Resource)]
 struct Screen {
     power: Power,
 }
-impl Resource for Screen {}
 
 /// Install after `WaylandModule`; brings in `OutputPowerModule`.
 pub struct ScreenModule;

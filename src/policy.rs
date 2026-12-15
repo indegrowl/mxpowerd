@@ -198,8 +198,8 @@ pub fn state(app: &App) -> State {
 }
 
 /// The state as last told.
+#[derive(Resource)]
 struct Last(State);
-impl Resource for Last {}
 
 /// Follows the policy's inputs and raises [`StateChanged`]. Install after
 /// every module [`state`] reads from.
